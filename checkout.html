@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Store | Checkout</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+
+  <header>
+    <p class="logo">WhatsApp Store</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="cart.html">Cart</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Checkout</h2>
+    
+    <div class="checkout-container">
+      <h3>Customer Information</h3>
+      <p>Please provide your details to complete the order via WhatsApp.</p>
+      
+      <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 400px;">
+        <input type="text" id="name" placeholder="Full Name">
+        <input type="text" id="phone" placeholder="WhatsApp Number (e.g., 919876543210)">
+        <input type="email" id="email" placeholder="Email Address">
+        
+        <button class="btn btn-wa" onclick="checkout()">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="20" height="20" alt="WA">
+          Place Order on WhatsApp
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/checkout.js"></script>
+</body>
+</html>

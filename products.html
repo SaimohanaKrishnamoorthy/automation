@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Store | Shop</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <p class="logo">TradeLite</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="cart.html">Cart <span id="cartBadge" class="cart-badge" style="display:none;">0</span></a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Our Collections</h2>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search products..." onkeyup="filterProducts()">
+      
+      <select id="sortSelect" onchange="filterProducts()">
+        <option value="featured">Featured First</option>
+        <option value="priceLowHigh">Price: Low to High</option>
+        <option value="priceHighLow">Price: High to Low</option>
+        <option value="newest">Newest Arrival</option>
+      </select>
+
+      <select id="categoryFilter" onchange="updateSubCategories(); filterProducts()">
+        <option value="all">All Categories</option>
+      </select>
+
+      <select id="subCategoryFilter" onchange="filterProducts()">
+        <option value="all">All Sub-Categories</option>
+      </select>
+
+      <select id="priceRangeFilter" onchange="filterProducts()">
+        <option value="all">All Prices</option>
+        <option value="0-500">Under ₹500</option>
+        <option value="500-1000">₹500 - ₹1,000</option>
+        <option value="1000-2000">₹1,000 - ₹2,000</option>
+        <option value="2000-5000">₹2,000 - ₹5,000</option>
+        <option value="5000+">Above ₹5,000</option>
+      </select>
+
+      <select id="availabilityFilter" onchange="filterProducts()">
+        <option value="all">All Availability</option>
+        <option value="In Stock">In Stock</option>
+        <option value="Out of Stock">Out of Stock</option>
+      </select>
+
+      <button onclick="clearFilters()" class="btn" style="background: #666; color: white;">Clear Filters</button>
+    </div>
+
+    <div id="products"></div>
+    <div id="pagination" style="text-align: center; margin-top: 2rem;"></div>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

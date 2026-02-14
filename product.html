@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Store | Product Details</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .pdp-container { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .pdp-images img { width: 100%; border-radius: 8px; margin-bottom: 1rem; }
+    @media (max-width: 768px) { .pdp-container { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="logo">WhatsApp Store</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="cart.html">Cart <span id="cartBadge" class="cart-badge" style="display:none;">0</span></a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="productDetails"></div>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('id');
+
+    function loadProduct() {
+      fetch("products.json")
+        .then(res => res.json())
+        .then(products => {
+          const product = products.find(p => p.id === productId);
+          if (!product) {
+            document.getElementById("productDetails").innerHTML = "<p>Product not found</p>";
+            return;
+          }
+
+          const details = document.getElementById("productDetails");
+          details.innerHTML = `
+            <div class="pdp-container">
+              <div class="pdp-images">
+                <img src="${sanitizeUrl(product.images[0])}" alt="${sanitizeText(product.name)}" onclick="openImageModal(this.src)" style="cursor: zoom-in;">
+                <div style="display: flex; gap: 10px;">
+                    ${product.images.slice(1).map(img => `<img src="${sanitizeUrl(img)}" onclick="openImageModal(this.src)" style="width:80px; height:80px; object-fit:cover; cursor:pointer;">`).join('')}
+                </div>
+              </div>
+              <div class="pdp-info">
+                <span class="availability ${product.availability === 'In Stock' ? 'avail-stock' : 'avail-out'}">${sanitizeText(product.availability)}</span>
+                <h1>${sanitizeText(product.name)}</h1>
+                <p class="price">₹${sanitizeText(product.price.toString())}</p>
+                <p><strong>Category:</strong> ${sanitizeText(product.category)} > ${sanitizeText(product.subCategory)}</p>
+                <div style="margin: 2rem 0; border-top: 1px solid #eee; padding-top: 1rem;">
+                    <h3>Description</h3>
+                    <p>${sanitizeText(product.description || 'No description available.')}</p>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-primary" onclick="addToCart('${product.id}')">Add to Cart</button>
+                    <button class="btn btn-wa" onclick="buyNow('${product.id}')">Buy on WhatsApp</button>
+                </div>
+              </div>
+            </div>
+            <div id="imageModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; cursor:zoom-out;" onclick="this.style.display='none'">
+              <img id="modalImage" style="max-width:90%; max-height:90%; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);">
+            </div>
+          `;
+        });
+    }
+
+    function buyNow(id) {
+        fetch("products.json")
+        .then(res => res.json())
+        .then(products => {
+            const product = products.find(p => p.id === id);
+            if(product) {
+                let cart = [{ id: product.id, name: product.name, price: product.price, qty: 1 }];
+                localStorage.setItem("cart", JSON.stringify(cart));
+                window.location.href = "checkout.html";
+            }
+        });
+    }
+
+    loadProduct();
+  </script>
+</body>
+</html>
